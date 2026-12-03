@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:paddingBottom="120dp">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Settings" android:textColor="#FFFFFF" android:textSize="24sp" android:textStyle="bold" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Default Package Name" android:textColor="#AAFFFFFF" />
+        <EditText android:id="@+id/inputDefaultPkg" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#FFFFFF" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Default Version Name" android:textColor="#AAFFFFFF" />
+        <EditText android:id="@+id/inputDefaultVersion" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#FFFFFF" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Default Version Code" android:textColor="#AAFFFFFF" />
+        <EditText android:id="@+id/inputDefaultVCode" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:textColor="#FFFFFF" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Build Server URL" android:textColor="#AAFFFFFF" />
+        <EditText android:id="@+id/inputServerDefault" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textUri" android:textColor="#FFFFFF" />
+
+        <Button android:id="@+id/btnSaveSettings" style="@style/GlassButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Simpan Pengaturan" />
+
+        <TextView style="@style/GlassCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="Storage Management" android:textSize="15sp" android:textStyle="bold" />
+        <TextView android:id="@+id/storageText" style="@style/GlassCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textSize="13sp" />
+        <Button android:id="@+id/btnClearBuilds" style="@style/GlassButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Hapus Cache Build" />
+
+        <TextView style="@style/GlassCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="About App" android:textSize="15sp" android:textStyle="bold" />
+        <TextView android:id="@+id/aboutText" style="@style/GlassCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textSize="13sp" />
+    </LinearLayout>
+</ScrollView>

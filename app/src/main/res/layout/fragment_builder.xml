@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:paddingBottom="120dp">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="APK Builder" android:textColor="#FFFFFF" android:textSize="24sp" android:textStyle="bold" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Project" android:textColor="#AAFFFFFF" />
+        <Spinner android:id="@+id/spinnerProject" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Preset Build" android:textColor="#AAFFFFFF" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <Spinner android:id="@+id/spinnerPreset" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+            <Button android:id="@+id/btnApplyPreset" style="@style/GlassButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingStart="12dp" android:paddingEnd="12dp" android:text="Terapkan" />
+        </LinearLayout>
+
+        <EditText android:id="@+id/inputAppName" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="App Name" android:text="Aplikasi Saya" android:textColor="#FFFFFF" android:textColorHint="#80FFFFFF" />
+        <EditText android:id="@+id/inputPackage" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Package Name (com.nama.app)" android:textColor="#FFFFFF" android:textColorHint="#80FFFFFF" />
+        <EditText android:id="@+id/inputVersionName" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Version Name" android:textColor="#FFFFFF" android:textColorHint="#80FFFFFF" />
+        <EditText android:id="@+id/inputVersionCode" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Version Code" android:inputType="number" android:textColor="#FFFFFF" android:textColorHint="#80FFFFFF" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Orientation" android:textColor="#AAFFFFFF" />
+        <Spinner android:id="@+id/spinnerOrientation" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+        <EditText android:id="@+id/inputStatusColor" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Status Bar Color (#RRGGBB)" android:textColor="#FFFFFF" android:textColorHint="#80FFFFFF" />
+        <EditText android:id="@+id/inputNavColor" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Navigation Bar Color (#RRGGBB)" android:textColor="#FFFFFF" android:textColorHint="#80FFFFFF" />
+        <EditText android:id="@+id/inputSplashColor" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Splash Color (#RRGGBB)" android:textColor="#FFFFFF" android:textColorHint="#80FFFFFF" />
+        <EditText android:id="@+id/inputSplashMs" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Splash Duration (ms, 0 = mati)" android:inputType="number" android:textColor="#FFFFFF" android:textColorHint="#80FFFFFF" />
+
+        <CheckBox android:id="@+id/cbInternet" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Internet Permission" android:textColor="#FFFFFF" />
+        <CheckBox android:id="@+id/cbFullscreen" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Fullscreen Mode" android:textColor="#FFFFFF" />
+        <CheckBox android:id="@+id/cbOffline" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Offline Mode (cache WebView)" android:textColor="#FFFFFF" />
+
+        <EditText android:id="@+id/inputServer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:hint="Build Server URL (kosong = hanya generate source)" android:inputType="textUri" android:textColor="#FFFFFF" android:textColorHint="#80FFFFFF" />
+
+        <Button android:id="@+id/btnBuild" style="@style/GlassButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Build APK" />
+
+        <ProgressBar android:id="@+id/buildProgress" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:max="100" android:progress="0" />
+        <TextView android:id="@+id/buildStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textColor="#FFFFFF" />
+
+        <TextView style="@style/GlassCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Build Logs" android:textSize="13sp" android:textStyle="bold" />
+        <TextView android:id="@+id/buildLog" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="monospace" android:textColor="#CCFFFFFF" android:textSize="11sp" android:minHeight="80dp" android:background="#0DFFFFFF" android:padding="8dp" />
+
+        <Button android:id="@+id/btnDownloadApk" style="@style/GlassButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Download APK" android:visibility="gone" />
+        <Button android:id="@+id/btnShareSource" style="@style/GlassButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Download Source ZIP" android:visibility="gone" />
+    </LinearLayout>
+</ScrollView>

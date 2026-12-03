@@ -1,6 +1,7 @@
 package com.htmltoapk.pro.data
 
 import android.content.Context
+import com.htmltoapk.pro.build.GithubConfig
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -32,6 +33,22 @@ class AppPrefs(context: Context) {
     var serverUrl: String
         get() = (sp.getString("server", "") ?: "").trimEnd('/')
         set(v) { sp.edit().putString("server", v.trimEnd('/')).apply() }
+
+    var ghOwner: String
+        get() = sp.getString("gh_owner", "") ?: ""
+        set(v) { sp.edit().putString("gh_owner", v.trim()).apply() }
+
+    var ghRepo: String
+        get() = sp.getString("gh_repo", "") ?: ""
+        set(v) { sp.edit().putString("gh_repo", v.trim()).apply() }
+
+    var ghToken: String
+        get() = sp.getString("gh_token", "") ?: ""
+        set(v) { sp.edit().putString("gh_token", v.trim()).apply() }
+
+    fun githubConfig(): GithubConfig? =
+        if (ghOwner.isBlank() || ghRepo.isBlank() || ghToken.isBlank()) null
+        else GithubConfig(ghOwner, ghRepo, ghToken)
 
     fun builds(): List<BuildRecord> {
         val arr = JSONArray(sp.getString("builds", "[]") ?: "[]")

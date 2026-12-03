@@ -14,10 +14,12 @@ import com.htmltoapk.pro.R
 import com.htmltoapk.pro.build.ApkBuilder
 import com.htmltoapk.pro.build.BuildConfig
 import com.htmltoapk.pro.build.BuildResult
+import com.htmltoapk.pro.build.GithubBuilder
 import com.htmltoapk.pro.data.AppPrefs
 import com.htmltoapk.pro.data.BuildRecord
 import com.htmltoapk.pro.data.Project
 import com.htmltoapk.pro.data.ProjectStore
+import com.htmltoapk.pro.data.safeName
 import java.io.File
 
 class BuilderFragment : Fragment(R.layout.fragment_builder) {
@@ -115,6 +117,7 @@ class BuilderFragment : Fragment(R.layout.fragment_builder) {
         )
         val server = v.text(R.id.inputServer).trimEnd('/')
         prefs.serverUrl = server
+        val github = prefs.githubConfig()
 
         busy = true
         lastApk = null
@@ -127,16 +130,33 @@ class BuilderFragment : Fragment(R.layout.fragment_builder) {
 
         val app = requireContext().applicationContext
         Thread {
-            val result = try {
-                ApkBuilder(app).build(
-                    project, cfg, server,
-                    onProgress = { pct, msg -> ui { updateProgress(v, pct, msg) } },
-                    onLog = { line -> ui { appendLog(v, line) } }
-                )
+            val onProgress: (Int, String) -> Unit = { pct, msg -> ui { updateProgress(v, pct, msg) } }
+            val onLog: (String) -> Unit = { line -> ui { appendLog(v, line) } }
+
+            var result = try {
+                ApkBuilder(app).build(project, cfg, server, onProgress, onLog)
             } catch (e: Exception) {
                 BuildResult(false, "Build gagal: ${e.message}", null, null, "-")
             }
-            ui { finishBuild(v, result, cfg, project) }
+
+            // Mode GitHub: ZIP diunggah, GitHub Actions membangun APK, lalu APK diunduh ke aplikasi.
+            val source = result.source
+            if (result.ok && result.apk == null && source != null && github != null) {
+                val apkName = "${safeName(cfg.appName)}-${result.buildId}.apk"
+                result = try {
+                    val gh = GithubBuilder(github)
+                    val fileName = "${safeName(cfg.appName)}-${result.buildId}.zip"
+                    onProgress(60, "Mengunggah source ke GitHub")
+                    val since = gh.uploadSource(source, fileName)
+                    onLog("Source diunggah: incoming/$fileName")
+                    val apk = gh.waitForApk(since, source.parentFile!!, apkName, onProgress, onLog)
+                    BuildResult(true, "APK berhasil dibuat lewat GitHub Actions", apk, source, result.buildId)
+                } catch (e: Exception) {
+                    BuildResult(false, "Build GitHub gagal: ${e.message}", null, source, result.buildId)
+                }
+            }
+            val finalResult = result
+            ui { finishBuild(v, finalResult, cfg, project) }
         }.start()
     }
 

@@ -18,7 +18,16 @@
         <EditText android:id="@+id/inputDefaultVersion" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#FFFFFF" />
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Default Version Code" android:textColor="#AAFFFFFF" />
         <EditText android:id="@+id/inputDefaultVCode" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:textColor="#FFFFFF" />
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Build Server URL" android:textColor="#AAFFFFFF" />
+
+        <TextView style="@style/GlassCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="Build APK Otomatis (GitHub)" android:textSize="15sp" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="GitHub Owner (username)" android:textColor="#AAFFFFFF" />
+        <EditText android:id="@+id/inputGhOwner" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#FFFFFF" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Nama Repository" android:textColor="#AAFFFFFF" />
+        <EditText android:id="@+id/inputGhRepo" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#FFFFFF" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Token (ghp_...)" android:textColor="#AAFFFFFF" />
+        <EditText android:id="@+id/inputGhToken" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textPassword" android:textColor="#FFFFFF" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Build Server URL (opsional)" android:textColor="#AAFFFFFF" />
         <EditText android:id="@+id/inputServerDefault" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textUri" android:textColor="#FFFFFF" />
 
         <Button android:id="@+id/btnSaveSettings" style="@style/GlassButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Simpan Pengaturan" />
